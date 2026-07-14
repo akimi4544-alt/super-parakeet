@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerpen: Dompet yang Dijumpai</title>
+
+<!-- Bubblegum Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===========================
+    ANIMASI SETIAP PERKATAAN
+=========================== */
+
+.line{
+font-size:29px;
+line-height:2;
+color:#1656C1;
+text-align:justify;
+margin-bottom:22px;
+}
+
+.word{
+display:inline-block;
+position:relative;
+transition:
+transform .25s ease,
+color .25s ease,
+text-shadow .25s ease,
+filter .25s ease;
+cursor:pointer;
+}
+
+.word:hover{
+
+transform:
+translateY(-14px)
+scale(1.30)
+rotate(-3deg);
+
+color:#FFD400;
+
+text-shadow:
+0 0 8px #FFD400,
+0 0 15px #FFF176,
+0 0 25px #FFE55A;
+
+filter:drop-shadow(0 6px 8px rgba(0,0,0,.25));
+
+animation:bounceWord .45s;
+}
+
+@keyframes bounceWord{
+
+0%{
+transform:translateY(0) scale(1);
+}
+
+25%{
+transform:translateY(-18px) scale(1.38);
+}
+
+55%{
+transform:translateY(-8px) scale(1.22);
+}
+
+75%{
+transform:translateY(-14px) scale(1.32);
+}
+
+100%{
+transform:translateY(-12px) scale(1.30);
+}
+
+}
+
+/* =======================================
+   KESAN BINTANG PADA PERKATAAN (DISELESAIKAN)
+======================================= */
+.word::after{
+content:"✨";
+position:absolute;
+top:-20px;
+left:50%;
+transform:translateX(-50%) scale(0);
+opacity:0;
+transition:.3s;
+pointer-events:none;
+font-size:18px;
+}
+
+.word:hover::after{
+opacity:1;
+transform:translateX(-50%) scale(1.2);
+animation:starPop .5s;
+}
+
+@keyframes starPop{
+0%{
+transform:translateX(-50%) translateY(8px) scale(.2);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateX(-50%) translateY(-10px) scale(1.2);
+opacity:1;
+}
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Bubblegum Sans',cursive;
+background:linear-gradient(180deg,#65C9FF,#2B7FFF,#FFE55A);
+overflow-x:hidden;
+}
+
+/* Background */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 15% 20%,rgba(255,255,255,.4),transparent 12%),
+radial-gradient(circle at 85% 15%,rgba(255,255,255,.3),transparent 10%),
+radial-gradient(circle at 20% 80%,rgba(255,255,255,.25),transparent 12%),
+radial-gradient(circle at 80% 85%,rgba(255,255,255,.25),transparent 10%);
+z-index:-2;
+}
+
+/* Floating clouds */
+.cloud{
+position:fixed;
+background:white;
+border-radius:100px;
+opacity:.75;
+filter:blur(1px);
+animation:moveCloud linear infinite;
+z-index:-1;
+}
+
+.cloud::before,
+.cloud::after{
+content:"";
+position:absolute;
+background:white;
+border-radius:50%;
+}
+
+.cloud1{
+width:160px;
+height:55px;
+top:8%;
+left:-200px;
+animation-duration:28s;
+}
+
+.cloud1::before{
+width:60px;
+height:60px;
+left:20px;
+top:-20px;
+}
+
+.cloud1::after{
+width:80px;
+height:80px;
+right:20px;
+top:-35px;
+}
+
+.cloud2{
+width:200px;
+height:60px;
+top:28%;
+left:-300px;
+animation-duration:38s;
+animation-delay:5s;
+}
+
+.cloud2::before{
+width:70px;
+height:70px;
+left:25px;
+top:-25px;
+}
+
+.cloud2::after{
+width:90px;
+height:90px;
+right:25px;
+top:-40px;
+}
+
+.cloud3{
+width:180px;
+height:55px;
+top:55%;
+left:-250px;
+animation-duration:33s;
+animation-delay:10s;
+}
+
+.cloud3::before{
+width:60px;
+height:60px;
+left:30px;
+top:-18px;
+}
+
+.cloud3::after{
+width:85px;
+height:85px;
+right:18px;
+top:-35px;
+}
+
+@keyframes moveCloud{
+from{
+transform:translateX(0);
+}
+to{
+transform:translateX(170vw);
+}
+}
+
+.container{
+max-width:900px;
+margin:60px auto;
+padding:25px;
+}
+
+.story{
+background:rgba(255,255,255,.95);
+border:8px solid #FFD93D;
+border-radius:35px;
+padding:45px;
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+animation:fadeIn 1.3s ease;
+}
+
+.title{
+font-size:48px;
+text-align:center;
+color:#0055CC;
+margin-bottom:35px;
+text-shadow:3px 3px #FFE55A;
+animation:bounce 2s infinite;
+}
+
+.line{
+font-size:29px;
+line-height:2;
+color:#1656C1;
+text-align:justify;
+opacity:0;
+transform:translateX(-80px);
+animation:slideIn .8s forwards;
+margin-bottom:22px;
+}
+
+.line:nth-child(2){animation-delay:.2s;}
+.line:nth-child(3){animation-delay:.5s;}
+.line:nth-child(4){animation-delay:.8s;}
+.line:nth-child(5){animation-delay:1.1s;}
+.line:nth-child(6){animation-delay:1.4s;}
+.line:nth-child(7){animation-delay:1.7s;}
+.line:nth-child(8){animation-delay:2s;}
+.line:nth-child(9){animation-delay:2.3s;}
+.line:nth-child(10){animation-delay:2.6s;}
+.line:nth-child(11){animation-delay:2.9s;}
+.line:nth-child(12){animation-delay:3.2s;}
+
+.dialog{
+color:#FFD400;
+background:#0059D6;
+padding:4px 10px;
+border-radius:12px;
+display:inline;
+}
+
+.lesson{
+margin-top:35px;
+background:#FFF6B0;
+border:5px dashed #2F7BFF;
+padding:25px;
+border-radius:25px;
+font-size:30px;
+color:#0055CC;
+animation:pop 1s ease 3.5s both;
+}
+
+.lesson strong{
+color:#FF8C00;
+font-size:34px;
+}
+
+/* =======================================
+   GAYA BUTANG NAVIGASI (BARU)
+======================================= */
+.nav-container {
+display: flex;
+justify-content: center;
+gap: 20px;
+margin-top: 35px;
+flex-wrap: wrap;
+}
+
+.btn-nav {
+display: inline-block;
+padding: 14px 40px;
+border-radius: 50px;
+font-size: 26px;
+text-decoration: none;
+transition: all 0.3s ease;
+box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+cursor: pointer;
+text-align: center;
+}
+
+/* Butang Kembali (Biru Tema) */
+.btn-back {
+background: #0055CC;
+color: #fff;
+border: 4px solid #fff;
+}
+
+.btn-back:hover {
+background: #fff;
+color: #0055CC;
+transform: translateY(-4px) scale(1.05);
+box-shadow: 0 12px 25px rgba(0, 85, 204, 0.3);
+}
+
+/* Butang Seterusnya (Kuning Tema) */
+.btn-next {
+background: #FFD93D;
+color: #0055CC;
+border: 4px solid #FFD93D;
+}
+
+.btn-next:hover {
+background: #fff;
+border-color: #FFD93D;
+transform: translateY(-4px) scale(1.05);
+box-shadow: 0 12px 25px rgba(255, 217, 61, 0.4);
+}
+
+.btn-nav:active {
+transform: translateY(-1px);
+}
+
+@keyframes slideIn{
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+@keyframes pop{
+0%{
+transform:scale(.7);
+opacity:0;
+}
+100%{
+transform:scale(1);
+opacity:1;
+}
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+.story{
+padding:25px;
+}
+
+.title{
+font-size:34px;
+}
+
+.line{
+font-size:22px;
+}
+
+.lesson{
+font-size:22px;
+}
+
+.lesson strong{
+font-size:26px;
+}
+
+.btn-nav{
+font-size:20px;
+padding:12px 28px;
+width: 100%;
+}
+
+.nav-container{
+gap: 15px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+
+<div class="container">
+
+<div class="story">
+
+<div class="title">
+🌟 Dompet yang Dijumpai (JUJUR) 🌟
+</div>
+
+<div class="line">
+Pada waktu rehat, Aiman berjalan menuju ke kantin bersama rakan baiknya, Faris. Ketika melalui laluan ke perpustakaan, Aiman ternampak sebuah dompet berwarna coklat terletak di bawah bangku. <span class="dialog">"Aiman, tengok! Ada dompet!"</span> kata Faris sambil menunjuk ke arah bangku.
+</div>
+
+<div class="line">
+Aiman mengambil dompet itu lalu membukanya sedikit untuk mencari petunjuk tentang pemiliknya. Di dalamnya terdapat kad pengenalan, beberapa keping wang dan kad pelajar. Nama pada kad pelajar itu ialah Hakim, murid Tahun Enam.
+</div>
+
+<div class="line">
+Faris tersenyum lalu berkata, <span class="dialog">"Wangnya banyak juga. Kalau kita simpan, tiada siapa yang tahu."</span> Namun Aiman segera menggeleng sambil tersenyum and menjawab, <span class="dialog">"Itu bukan hak kita. Kalau aku yang kehilangan dompet ini, tentu aku sangat risau."</span>
+</div>
+
+<div class="line">
+Mereka terus menuju ke bilik guru dan menyerahkan dompet tersebut kepada guru bertugas. Guru memuji tindakan Aiman kerana menunjukkan sikap jujur serta bertanggungjawab walaupun tiada sesiapa yang memaksanya berbuat demikian.
+</div>
+
+<div class="line">
+Tidak lama kemudian, Hakim datang ke bilik guru dengan wajah yang cemas. Dia memberitahu bahawa dompetnya hilang ketika berjalan ke kantin. Sebaik sahaja guru menunjukkan dompet tersebut, wajah Hakim berubah ceria. <span class="dialog">"Alhamdulillah! Inilah dompet saya. Terima kasih, cikgu. Terima kasih juga kepada siapa yang menjumpainya."</span>
+</div>
+
+<div class="line">
+Guru kemudian memperkenalkan Aiman sebagai murid yang telah menemui dan menyerahkan dompet itu. Hakim menghampiri Aiman lalu menghulurkan tangan sambil berkata, <span class="dialog">"Terima kasih kerana berlaku jujur. Wang ini sebenarnya untuk membeli buku latihan yang saya perlukan."</span>
+</div>
+
+<div class="line">
+Aiman membalas dengan senyuman lalu berkata, <span class="dialog">"Sama-sama. Saya cuma melakukan perkara yang sepatutnya."</span> Kata-kata yang ringkas itu menunjukkan bahawa kejujuran tidak memerlukan balasan, sebaliknya dilakukan dengan penuh keikhlasan.
+</div>
+
+<div class="line">
+Pada perhimpunan minggu berikutnya, guru besar menceritakan kisah Aiman kepada seluruh warga sekolah. Beliau menjelaskan bahawa kejujuran ialah nilai murni yang mesti diamalkan oleh setiap murid walaupun tiada orang yang melihat setiap perbuatan yang dilakukan.
+</div>
+
+<div class="line">
+Guru besar turut menerangkan bahawa seseorang yang jujur akan sentiasa dipercayai oleh guru, rakan dan ahli keluarga. Sikap amanah juga mampu membentuk masyarakat yang saling menghormati, saling membantu dan hidup dalam suasana yang aman.
+</div>
+
+<div class="line">
+Sejak hari itu, ramai murid mula mencontohi sikap Aiman. Mereka lebih berhati-hati menjaga barang milik orang lain dan sentiasa berusaha memulangkan barang yang dijumpai kepada pemiliknya. Nilai kejujuran semakin menjadi budaya dalam kalangan warga sekolah.
+</div>
+
+<div class="line">
+Peristiwa itu menjadi kenangan yang indah buat Aiman, Faris dan Hakim. Walaupun kisah tersebut kelihatan sederhana, tindakan jujur Aiman telah memberikan pengajaran yang besar kepada semua orang bahawa melakukan perkara yang betul akan sentiasa membawa kebaikan kepada diri sendiri dan orang lain.
+</div>
+
+<div class="lesson">
+<strong>🌈 Pengajaran:</strong><br><br>
+Kita hendaklah sentiasa bersikap jujur, amanah dan bertanggungjawab dalam setiap tindakan. Kejujuran akan melahirkan kepercayaan, mengeratkan hubungan sesama manusia, memupuk rasa hormat antara satu sama lain serta mewujudkan masyarakat yang hidup dalam suasana harmoni, saling membantu dan penuh nilai murni.
+</div>
+
+<!-- BAHAGIAN BUTANG NAVIGASI BARU -->
+<div class="nav-container">
+<!-- Gantikan 'page_lepas.html' dengan nama fail halaman "Nota Lengkap Cerpen" tadi -->
+<a href="NOTA LENGKAP.html" class="btn-nav btn-back">⬅️ Kembali</a>
+
+<!-- Gantikan 'page_depan.html' dengan nama fail bagi modul kuiz atau tugasan seterusnya -->
+<a href="AKTIVITI INTERAKTIF.html" class="btn-nav btn-next">Seterusnya ➡️</a>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelectorAll(".line").forEach(paragraph=>{
+
+let html=paragraph.innerHTML;
+
+const temp=document.createElement("div");
+temp.innerHTML=html;
+
+function wrap(node){
+
+if(node.nodeType===3){
+
+return node.textContent.split(/(\s+)/).map(word=>{
+
+if(word.trim()==="") return word;
+
+return `<span class="word">${word}</span>`;
+
+}).join("");
+
+}
+
+if(node.nodeType===1){
+
+let children="";
+
+node.childNodes.forEach(child=>{
+children+=wrap(child);
+});
+
+return `<${node.tagName.toLowerCase()} class="${node.className}">${children}</${node.tagName.toLowerCase()}>`;
+
+}
+
+return "";
+
+}
+
+paragraph.innerHTML=wrap(temp);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Bubblegum Sans',cursive;
+}
+
+body{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+height:100vh;
+overflow:hidden;
+
+background:linear-gradient(135deg,#5FD2FF,#2F7FFF,#FFE45C);
+
+}
+
+/* ===========================
+   MATAHARI
+=========================== */
+
+.sun{
+
+position:absolute;
+
+top:35px;
+right:40px;
+
+width:95px;
+height:95px;
+
+background:#FFD83D;
+
+border-radius:50%;
+
+box-shadow:0 0 40px #FFD83D;
+
+animation:spin 15s linear infinite;
+
+}
+
+.sun::before{
+
+content:"";
+
+position:absolute;
+
+inset:-15px;
+
+border:5px dashed #FFD83D;
+
+border-radius:50%;
+
+}
+
+/* ===========================
+   AWAN
+=========================== */
+
+.cloud{
+
+position:absolute;
+
+background:white;
+
+border-radius:100px;
+
+opacity:.85;
+
+animation:cloudMove linear infinite;
+
+}
+
+.cloud::before,
+.cloud::after{
+
+content:"";
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+}
+
+.cloud1{
+
+width:180px;
+height:60px;
+
+top:10%;
+left:-250px;
+
+animation-duration:30s;
+
+}
+
+.cloud1::before{
+
+width:70px;
+height:70px;
+
+left:18px;
+top:-22px;
+
+}
+
+.cloud1::after{
+
+width:90px;
+height:90px;
+
+right:20px;
+top:-35px;
+
+}
+
+.cloud2{
+
+width:220px;
+height:65px;
+
+top:28%;
+left:-330px;
+
+animation-duration:38s;
+animation-delay:5s;
+
+}
+
+.cloud2::before{
+
+width:80px;
+height:80px;
+
+left:22px;
+top:-25px;
+
+}
+
+.cloud2::after{
+
+width:95px;
+height:95px;
+
+right:18px;
+top:-40px;
+
+}
+
+/* ===========================
+   BINTANG
+=========================== */
+
+.star{
+
+position:absolute;
+
+font-size:24px;
+
+animation:twinkle 2s infinite;
+
+}
+
+.s1{left:12%;top:18%;}
+.s2{right:15%;top:15%;}
+.s3{left:18%;bottom:18%;}
+.s4{right:20%;bottom:20%;}
+
+/* ===========================
+   KAD
+=========================== */
+
+.card{
+
+padding:55px 70px;
+
+background:rgba(255,255,255,.18);
+
+backdrop-filter:blur(18px);
+
+border:5px solid rgba(255,255,255,.45);
+
+border-radius:35px;
+
+text-align:center;
+
+box-shadow:0 20px 45px rgba(0,0,0,.25);
+
+animation:show 1s;
+
+display: flex;
+flex-direction: column;
+align-items: center;
+
+}
+
+/* ===========================
+   TAJUK
+=========================== */
+
+.title{
+
+font-size:72px;
+
+color:white;
+
+text-shadow:
+4px 4px #0B63D9,
+0 0 20px #FFD83D;
+
+line-height:1.2;
+
+animation:bounce 2s infinite;
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.title:hover{
+
+transform:scale(1.05);
+
+color:#FFD83D;
+
+text-shadow:
+0 0 15px #FFD83D,
+0 0 35px white,
+4px 4px #0B63D9;
+
+}
+
+/* ===========================
+   SUBTAJUK
+=========================== */
+
+.subtitle{
+
+margin-top:25px;
+
+display:inline-block;
+
+padding:12px 30px;
+
+background:#FFD83D;
+
+color:#0B63D9;
+
+font-size:34px;
+
+border-radius:50px;
+
+box-shadow:0 8px 18px rgba(0,0,0,.2);
+
+animation:pulse 2s infinite;
+
+}
+
+/* ===========================
+   PAUTAN / BUTANG SETERUSNYA
+=========================== */
+
+.btn-next{
+
+margin-top:35px;
+
+padding:12px 45px;
+
+background:#0B63D9;
+
+color:white;
+
+font-size:28px;
+
+border:none;
+
+border-radius:50px;
+
+box-shadow:0 8px 20px rgba(11, 99, 217, 0.4);
+
+cursor:pointer;
+
+transition:all 0.3s ease;
+
+outline: none;
+
+/* Ditambah supaya tag <a> bertindak macam butang */
+text-decoration: none;
+display: inline-block;
+
+}
+
+.btn-next:hover{
+
+background:#FFD83D;
+
+color:#0B63D9;
+
+transform:translateY(-4px) scale(1.05);
+
+box-shadow:0 12px 25px rgba(255, 216, 61, 0.5);
+
+}
+
+.btn-next:active{
+
+transform:translateY(-1px) scale(1.02);
+
+box-shadow:0 6px 15px rgba(11, 99, 217, 0.4);
+
+}
+
+/* ===========================
+   ANIMASI
+=========================== */
+
+@keyframes cloudMove{
+
+from{
+transform:translateX(0);
+}
+
+to{
+transform:translateX(180vw);
+}
+
+}
+
+@keyframes spin{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+}
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.06);
+}
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+transform:scale(1);
+opacity:1;
+}
+
+50%{
+transform:scale(1.5);
+opacity:.4;
+}
+
+}
+
+@keyframes show{
+
+from{
+
+opacity:0;
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+   RESPONSIF
+=========================== */
+
+@media(max-width:768px){
+
+.card{
+
+padding:35px 20px;
+
+}
+
+.title{
+
+font-size:42px;
+
+}
+
+.subtitle{
+
+font-size:24px;
+
+}
+
+.btn-next{
+
+font-size:22px;
+padding:10px 35px;
+margin-top:25px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sun"></div>
+
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+
+<div class="star s1">⭐</div>
+<div class="star s2">✨</div>
+<div class="star s3">🌟</div>
+<div class="star s4">⭐</div>
+
+<div class="card">
+
+<div class="title">
+📚 PENTAKSIRAN<br>
+BERTERUSAN 2
+</div>
+
+<div class="subtitle">
+🎓 GAPD1032
+</div>
+
+<a href="PENGENALAN.html" class="btn-next">Seterusnya ➡️</a>
+
+</div>
+
+</body>
+</html>

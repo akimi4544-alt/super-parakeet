@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Bubblegum Sans',cursive}
+body{min-height:100vh;background:linear-gradient(#67d3ff,#2f7fff,#ffe45c);overflow-x:hidden;padding:40px}
+.sun{position:fixed;top:40px;right:45px;width:100px;height:100px;border-radius:50%;background:#ffd83d;box-shadow:0 0 40px #ffd83d;animation:spin 15s linear infinite}
+.cloud{position:fixed;background:#fff;border-radius:100px;opacity:.85;animation:cloud 30s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:180px;height:60px;left:-220px;top:10%}.c1:before{width:70px;height:70px;left:18px;top:-20px}.c1:after{width:90px;height:90px;right:18px;top:-35px}
+.c2{width:220px;height:65px;left:-330px;top:28%;animation-duration:38s}.c2:before{width:80px;height:80px;left:18px;top:-20px}.c2:after{width:95px;height:95px;right:18px;top:-40px}
+.wrap{max-width:1000px;margin:0 auto}
+.card,.info{background:rgba(255,255,255,.18);backdrop-filter:blur(16px);border:5px solid rgba(255,255,255,.45);border-radius:36px;box-shadow:0 20px 45px rgba(0,0,0,.25)}
+.card{padding:40px;text-align:center;animation:pop .9s}
+.badge{display:inline-block;background:#ffd83d;color:#0b63d9;padding:10px 24px;border-radius:999px;font-size:26px;animation:bounce 2s infinite}
+h1{font-size:64px;color:#fff;text-shadow:4px 4px #0b63d9,0 0 18px #ffd83d;margin:22px 0 8px}
+h2{font-size:52px;color:#ffd83d;text-shadow:3px 3px #0b63d9;margin-bottom:18px}
+h3{font-size:36px;color:#fff;margin-bottom:30px}
+.tags{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.tag{background:#0b63d9;color:#fff;padding:14px 24px;border-radius:18px;font-size:26px}
+.btn{margin-top:35px;display:inline-block;background:#ffd83d;color:#0b63d9;padding:18px 42px;border-radius:999px;font-size:30px;animation:pulse 2s infinite}
+.info{margin-top:35px;padding:35px;animation:pop 1.2s}
+.info h2{font-size:42px;margin-bottom:20px}
+.info p{font-family:Arial,sans-serif;color:#fff;font-size:21px;line-height:1.8;text-align:justify;margin-bottom:18px}
+.info b{color:#1A365D}
+
+/* =======================================
+   GAYA BUTANG NAVIGASI (BARU)
+======================================= */
+.nav-container {
+display: flex;
+justify-content: center;
+gap: 25px;
+margin-top: 35px;
+flex-wrap: wrap;
+animation: pop 1.4s;
+}
+
+.btn-nav {
+display: inline-block;
+padding: 16px 45px;
+border-radius: 999px;
+font-size: 28px;
+text-decoration: none;
+transition: all 0.3s ease;
+box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+cursor: pointer;
+}
+
+/* Butang Kembali (Biru) */
+.btn-back {
+background: #0b63d9;
+color: #fff;
+border: 4px solid #fff;
+}
+
+.btn-back:hover {
+background: #fff;
+color: #0b63d9;
+transform: translateY(-5px);
+box-shadow: 0 15px 30px rgba(11, 99, 217, 0.4);
+}
+
+/* Butang Seterusnya (Kuning Denyut) */
+.btn-next {
+background: #ffd83d;
+color: #0b63d9;
+border: 4px solid #ffd83d;
+animation: pulse 2s infinite;
+}
+
+.btn-next:hover {
+background: #fff;
+border-color: #ffd83d;
+transform: translateY(-5px);
+box-shadow: 0 15px 30px rgba(255, 216, 61, 0.4);
+}
+
+.btn-nav:active {
+transform: translateY(-1px);
+}
+
+/* =======================================
+   ANIMASI & RESPONSIVE
+======================================= */
+@keyframes cloud{to{transform:translateX(180vw)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media(max-width:768px){
+h1{font-size:42px}
+h2{font-size:34px}
+h3{font-size:26px}
+.badge,.tag,.btn{font-size:20px}
+.info p{font-size:18px}
+.btn-nav {font-size: 22px; padding: 12px 35px;}
+.nav-container {gap: 15px;}
+}
+</style>
+</head>
+<body>
+<div class="sun"></div>
+<div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="wrap">
+<div class="card">
+<div class="badge">📚 PROJEK LAMAN WEB (TPACK)</div>
+<h1>BAHASA MELAYU</h1>
+<h2>CERITA PENDEK (CERPEN)</h2>
+<h3>Tahap 2 Tahun 5</h3>
+<div class="tags">
+<div class="tag">🎓 GAPD1032</div>
+<div class="tag">💙 Pembelajaran Interaktif</div>
+<div class="tag">📖 Cerpen Kejujuran</div>
+</div>
+<div class="btn">🚀 SELAMAT DATANG</div>
+</div>
+
+<div class="info">
+<h2>📚 Pembelajaran Menggunakan Google Sites</h2>
+<p>Google Sites ialah platform pembinaan laman web yang membolehkan guru menghasilkan bahan pembelajaran digital secara mudah tanpa memerlukan kemahiran pengaturcaraan. Platform ini menghimpunkan nota, video, kuiz, tugasan dan pelbagai sumber pembelajaran dalam satu laman yang boleh diakses pada bila-bila masa melalui komputer, tablet atau telefon pintar.</p>
+
+<p>Dalam PdP, Google Sites menyokong pembelajaran berpusatkan murid kerana murid boleh belajar mengikut kadar sendiri. Guru juga boleh membenamkan (<i>embed</i>) pelbagai aktiviti interaktif seperti <b>Wordwall</b>, <b>Quizizz</b>, <b>Educandy</b> dan <b>Google Forms</b> untuk meningkatkan penglibatan serta mengukuhkan pemahaman murid.</p>
+
+<p>Secara keseluruhannya, Google Sites menjadikan pembelajaran lebih <b>tersusun</b>, <b>interaktif</b>, <b>fleksibel</b> dan <b>mudah diakses</b>, sekali gus membantu meningkatkan motivasi, pembelajaran kendiri dan keberkesanan proses pengajaran dan pembelajaran.</p>
+</div>
+
+<!-- BAHAGIAN BUTANG NAVIGASI BARU -->
+<div class="nav-container">
+<!-- Tukar 'page_sebelum.html' kepada nama fail/link page sebelum kau -->
+<a href="index.html" class="btn-nav btn-back">⬅️ Kembali</a>
+
+<!-- Tukar 'page_seterusnya.html' kepada nama fail/link page seterusnya kau -->
+<a href="MAKLUMAT PELAJAR.html" class="btn-nav btn-next">Seterusnya ➡️</a>
+</div>
+
+</div>
+</body>
+</html>

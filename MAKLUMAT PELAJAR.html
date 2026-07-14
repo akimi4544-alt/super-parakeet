@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Bubblegum Sans',cursive}
+body{
+min-height:100vh;display:flex;justify-content:center;align-items:center;overflow-x:hidden;
+background:linear-gradient(180deg,#64D2FF,#2E7DFF,#FFE45C);
+padding:20px}
+.cloud{position:fixed;background:#fff;border-radius:100px;opacity:.85;animation:cloud 30s linear infinite;z-index:-1}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:180px;height:55px;left:-220px;top:8%}.c1:before{width:70px;height:70px;left:20px;top:-20px}.c1:after{width:90px;height:90px;right:20px;top:-35px}
+.c2{width:220px;height:65px;left:-320px;top:28%;animation-duration:38s}.c2:before{width:80px;height:80px;left:20px;top:-22px}.c2:after{width:95px;height:95px;right:20px;top:-40px}
+.sun{position:fixed;right:40px;top:35px;width:90px;height:90px;border-radius:50%;background:#FFD83D;box-shadow:0 0 35px #FFD83D;animation:spin 15s linear infinite;z-index:-1}
+.card{max-width:980px;width:100%;background:rgba(255,255,255,.2);backdrop-filter:blur(16px);border:4px solid rgba(255,255,255,.4);border-radius:30px;padding:30px;display:flex;gap:30px;box-shadow:0 20px 40px rgba(0,0,0,.25);animation:pop .8s}
+.left{width:280px;text-align:center}
+.photo{width:210px;height:210px;margin:auto;border-radius:50%;padding:8px;background:#FFD83D;box-shadow:0 0 25px #FFD83D;animation:pulse 2s infinite}
+.photo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.name{margin-top:18px;font-size:28px;color:#fff;text-shadow:2px 2px #0B63D9}
+.badge{margin-top:15px;background:#FFD83D;color:#0B63D9;padding:10px;border-radius:30px;font-size:20px;animation:glow 2s infinite}
+.right{flex:1;display:flex;flex-direction:column}
+.title{display:inline-block;background:#FFD83D;color:#0B63D9;padding:12px 24px;border-radius:40px;font-size:28px;margin-bottom:18px;animation:bounce 2s infinite;align-self:flex-start}
+.item{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.18);border-left:8px solid #FFD83D;border-radius:18px;padding:16px;margin:12px 0;transition:.25s}
+.item:hover{transform:translateX(8px) scale(1.02);background:rgba(255,255,255,.3)}
+.icon{font-size:30px}
+.label{font-size:16px;color:#FFF4A8}
+.value{font-size:24px;color:#fff}
+.footer{text-align:center;margin-top:20px;color:#fff;font-size:22px;animation:glow 2s infinite}
+
+/* =======================================
+   GAYA BUTANG NAVIGASI BARU
+======================================= */
+.nav-container {
+display: flex;
+justify-content: center;
+gap: 20px;
+margin-top: 25px;
+flex-wrap: wrap;
+}
+
+.btn-nav {
+display: inline-block;
+padding: 12px 35px;
+border-radius: 999px;
+font-size: 24px;
+text-decoration: none;
+transition: all 0.25s ease;
+box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+cursor: pointer;
+}
+
+/* Butang Kembali (Biru) */
+.btn-back {
+background: #0B63D9;
+color: #fff;
+border: 3px solid #fff;
+}
+
+.btn-back:hover {
+background: #fff;
+color: #0B63D9;
+transform: translateY(-4px) scale(1.03);
+box-shadow: 0 12px 25px rgba(11, 99, 217, 0.3);
+}
+
+/* Butang Seterusnya (Kuning) */
+.btn-next {
+background: #FFD83D;
+color: #0B63D9;
+border: 3px solid #FFD83D;
+}
+
+.btn-next:hover {
+background: #fff;
+border-color: #FFD83D;
+transform: translateY(-4px) scale(1.03);
+box-shadow: 0 12px 25px rgba(255, 216, 61, 0.4);
+}
+
+.btn-nav:active {
+transform: translateY(-1px);
+}
+
+/* =======================================
+   ANIMASI & RESPONSIVE
+======================================= */
+@keyframes cloud{to{transform:translateX(180vw)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes bounce{50%{transform:translateY(-6px)}}
+@keyframes glow{50%{text-shadow:0 0 12px #FFD83D}}
+@media(max-width:800px){
+.card{flex-direction:column}
+.left{width:auto}
+.value{font-size:20px}
+.name{font-size:24px}
+.btn-nav{font-size:20px;padding:10px 28px}
+.title{align-self:center}
+}
+</style>
+</head>
+<body>
+<div class="sun"></div>
+<div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="card">
+<div class="left">
+<div class="photo"><img src="https://cdn.corenexis.com/f/C2pc42kf0aE.jpeg"></div>
+<div class="name">MUHAMMAD AMIRUL HAKIMI<br>BIN MOHD ROZALI</div>
+<div class="badge">⭐ PENDIDIKAN BAHASA MELAYU ⭐</div>
+</div>
+<div class="right">
+<div class="title">👨‍🎓 MAKLUMAT PELAJAR</div>
+<div class="item"><div class="icon">👤</div><div><div class="label">NAMA</div><div class="value">MUHAMMAD AMIRUL HAKIMI BIN MOHD ROZALI</div></div></div>
+<div class="item"><div class="icon">🪪</div><div><div class="label">NO. KAD PENGENALAN</div><div class="value">060816-06-0757</div></div></div>
+<div class="item"><div class="icon">🎓</div><div><div class="label">ANGKA GILIRAN</div><div class="value">2025312310018</div></div></div>
+<div class="item"><div class="icon">📚</div><div><div class="label">UNIT</div><div class="value">BM1825</div></div></div>
+<div class="item"><div class="icon">📖</div><div><div class="label">KOD KURSUS</div><div class="value">GAPD1032</div></div></div>
+<div class="footer">💙 Google Sites Interactive Project 💛</div>
+
+<div class="nav-container">
+<a href="PENGENALAN.html" class="btn-nav btn-back">⬅️ Kembali</a>
+
+<a href="OBJEKTIF DAN HASIL PEMBELAJARAN.html" class="btn-nav btn-next">Seterusnya ➡️</a>
+</div>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aktiviti 4 – Soalan KBAT</title>
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Bubblegum Sans',cursive}
+body{margin:0;padding:24px;background:linear-gradient(#67d0ff,#2d7cff,#ffe56b);overflow-x:hidden}
+.cloud{position:fixed;background:#fff;border-radius:999px;opacity:.8;animation:m 30s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:180px;height:60px;left:-220px;top:8%}.c1:before{width:70px;height:70px;left:18px;top:-20px}.c1:after{width:90px;height:90px;right:18px;top:-35px}
+.c2{width:220px;height:65px;left:-320px;top:24%;animation-duration:38s}.c2:before{width:80px;height:80px;left:20px;top:-20px}.c2:after{width:95px;height:95px;right:20px;top:-40px}
+@keyframes m{to{transform:translateX(180vw)}}
+.wrap{max-width:980px;margin:auto;background:#fff;border:8px solid #ffd83d;border-radius:28px;padding:26px;box-shadow:0 18px 40px rgba(0,0,0,.2)}
+h1{text-align:center;color:#0b63d9;text-shadow:3px 3px #ffe56b}
+.progress{height:16px;background:#dfefff;border-radius:12px;overflow:hidden;margin:16px 0 24px}
+.bar{height:100%;width:0;background:#2d7cff;transition:.3s}
+.card{background:#eef8ff;border-left:8px solid #ffd83d;border-radius:18px;padding:18px;margin:18px 0}
+h3{color:#0b63d9;margin:0 0 10px}
+textarea{width:100%;min-height:110px;border:3px solid #2d7cff;border-radius:14px;padding:12px;font-size:18px;resize:vertical}
+textarea:focus{outline:none;box-shadow:0 0 12px #2d7cff}
+.answer{display:none;background:#fff7bf;border-radius:14px;padding:14px;margin-top:12px}
+.controls{text-align:center;margin-top:24px}
+button{padding:14px 24px;border:none;border-radius:14px;background:#2d7cff;color:#fff;font-size:22px;cursor:pointer;margin:0 8px;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
+button:disabled{opacity:.5}
+#done{text-align:center;font-size:28px;color:#0b63d9;margin-top:18px}
+#confetti{position:fixed;inset:0;pointer-events:none}
+.p{position:absolute;top:-15px;width:10px;height:10px;border-radius:50%;animation:f 3s linear forwards}
+@keyframes f{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* =======================================
+   GAYA BUTANG NAVIGASI (BARU)
+======================================= */
+.nav-container {
+display: flex;
+justify-content: center;
+gap: 20px;
+margin-top: 35px;
+flex-wrap: wrap;
+}
+
+.btn-nav {
+display: inline-block;
+padding: 12px 40px;
+border-radius: 50px;
+font-size: 24px;
+text-decoration: none;
+transition: all 0.3s ease;
+box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+cursor: pointer;
+text-align: center;
+}
+
+/* Butang Kembali (Biru Tema) */
+.btn-back {
+background: #0b63d9;
+color: #fff;
+border: 4px solid #fff;
+}
+
+.btn-back:hover {
+background: #fff;
+color: #0b63d9;
+border-color: #0b63d9;
+transform: translateY(-4px) scale(1.05);
+box-shadow: 0 10px 20px rgba(11, 99, 217, 0.25);
+}
+
+/* Butang Seterusnya (Kuning Tema) */
+.btn-next {
+background: #ffd83d;
+color: #0b63d9;
+border: 4px solid #ffd83d;
+}
+
+.btn-next:hover {
+background: #fff;
+border-color: #ffd83d;
+transform: translateY(-4px) scale(1.05);
+box-shadow: 0 10px 20px rgba(255, 216, 61, 0.35);
+}
+
+.btn-nav:active {
+transform: translateY(-1px);
+}
+
+@media(max-width:768px){
+.btn-nav {font-size: 20px; padding: 10px 25px; width: 100%;}
+.nav-container {gap: 12px; margin-top: 25px;}
+}
+</style></head><body>
+<div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="wrap">
+<h1>💭 Aktiviti 4 – Soalan KBAT</h1>
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<div class="card">
+<h3>💡 1. Mengapakah Aiman tidak menyimpan dompet tersebut walaupun tiada orang melihatnya?</h3>
+<textarea placeholder="Tulis jawapan kamu..."></textarea>
+<div class="answer"><b>Contoh jawapan:</b><br>Kerana Aiman seorang yang jujur dan sedar bahawa dompet itu bukan miliknya.</div>
+</div>
+
+<div class="card">
+<h3>💡 2. Apakah yang mungkin berlaku jika Aiman tidak memulangkan dompet tersebut?</h3>
+<textarea placeholder="Tulis jawapan kamu..."></textarea>
+<div class="answer"><b>Contoh jawapan:</b><br>Hakim akan kehilangan wang dan buku latihan yang ingin dibelinya. Selain itu, perbuatan tersebut merupakan tindakan yang tidak jujur.</div>
+</div>
+
+<div class="card">
+<h3>💡 3. Pernahkah kamu menjumpai barang yang bukan milik kamu? Apakah tindakan yang akan kamu lakukan?</h3>
+<textarea placeholder="Tulis jawapan kamu..."></textarea>
+<div class="answer"><b>Contoh jawapan:</b><br>Saya akan menyerahkan barang tersebut kepada guru atau pemiliknya kerana itu merupakan tindakan yang betul.</div>
+</div>
+
+<div class="controls">
+<button id="show" disabled>✅ LIHAT CONTOH JAWAPAN</button>
+<button id="clear">🧹 PADAM JAWAPAN</button>
+</div>
+<div id="done"></div>
+
+<div class="nav-container">
+<a href="AKTIVITI 3.html" class="btn-nav btn-back">⬅️ Kembali</a>
+
+<a href="PERMAINAN MINI.html" class="btn-nav btn-next">Seterusnya ➡️</a>
+</div>
+
+</div>
+<div id="confetti"></div>
+<script>
+const ta=[...document.querySelectorAll("textarea")];
+const show=document.getElementById("show");
+function update(){
+ let c=ta.filter(t=>t.value.trim()!="").length;
+ bar.style.width=(c/ta.length*100)+"%";
+ show.disabled=c!==ta.length;
+}
+ta.forEach(t=>t.oninput=update);
+show.onclick=()=>{
+ document.querySelectorAll(".answer").forEach(a=>a.style.display="block");
+ done.innerHTML="⭐⭐⭐⭐⭐<br>Syabas! Anda telah melengkapkan Aktiviti KBAT.";
+ confetti.innerHTML="";
+ for(let i=0;i<100;i++){
+  let p=document.createElement("div");p.className="p";
+  p.style.left=Math.random()*100+"vw";
+  p.style.background=["#ffd83d","#2d7cff","#7ce57c","#ff8a80"][Math.floor(Math.random()*4)];
+  p.style.animationDelay=Math.random()+"s";
+  confetti.appendChild(p);
+ }
+}
+clear.onclick=()=>{
+ ta.forEach(t=>t.value="");
+ document.querySelectorAll(".answer").forEach(a=>a.style.display="none");
+ done.innerHTML="";confetti.innerHTML="";update();
+}
+</script>
+</body></html>

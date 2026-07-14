@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apa Itu Cerpen</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:linear-gradient(135deg,#004AAD,#0066D6,#42A5F5);
+
+overflow-x:hidden;
+
+color:white;
+
+}
+
+/*========================
+BACKGROUND PARTICLES
+========================*/
+
+.particle{
+
+position:fixed;
+
+border-radius:50%;
+
+background:#FFD400;
+
+opacity:.4;
+
+animation:float 20s linear infinite;
+
+}
+
+.particle:nth-child(1){
+
+width:12px;
+height:12px;
+left:5%;
+animation-duration:18s;
+
+}
+
+.particle:nth-child(2){
+
+width:8px;
+height:8px;
+left:20%;
+animation-duration:25s;
+
+}
+
+.particle:nth-child(3){
+
+width:15px;
+height:15px;
+left:40%;
+animation-duration:22s;
+
+}
+
+.particle:nth-child(4){
+
+width:10px;
+height:10px;
+left:60%;
+animation-duration:28s;
+
+}
+
+.particle:nth-child(5){
+
+width:18px;
+height:18px;
+left:80%;
+animation-duration:24s;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(120vh);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:.5;
+
+}
+
+100%{
+
+transform:translateY(-120px);
+
+opacity:0;
+
+}
+
+}
+
+/*========================
+BUBBLES
+========================*/
+
+.bubble{
+
+position:fixed;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.12);
+
+backdrop-filter:blur(10px);
+
+animation:bubble 15s linear infinite;
+
+}
+
+.b1{
+
+width:150px;
+height:150px;
+left:-60px;
+top:20%;
+
+}
+
+.b2{
+
+width:100px;
+height:100px;
+right:8%;
+bottom:10%;
+
+animation-duration:18s;
+
+}
+
+.b3{
+
+width:70px;
+height:70px;
+left:75%;
+top:15%;
+
+animation-duration:12s;
+
+}
+
+@keyframes bubble{
+
+50%{
+
+transform:translateY(-30px);
+
+}
+
+}
+
+/*========================
+STARS
+========================*/
+
+.star{
+
+position:fixed;
+
+font-size:26px;
+
+animation:blink 2.5s infinite;
+
+}
+
+.s1{
+
+left:8%;
+top:8%;
+
+}
+
+.s2{
+
+right:10%;
+top:20%;
+
+}
+
+.s3{
+
+left:20%;
+bottom:15%;
+
+}
+
+.s4{
+
+right:8%;
+bottom:10%;
+
+}
+
+@keyframes blink{
+
+50%{
+
+transform:scale(.5);
+
+opacity:.2;
+
+}
+
+}
+
+/*========================
+HEADER
+========================*/
+
+header{
+
+padding:70px 20px;
+
+text-align:center;
+
+position:relative;
+
+}
+
+.book{
+
+font-size:90px;
+
+display:inline-block;
+
+animation:book 3s infinite;
+
+}
+
+@keyframes book{
+
+0%{
+
+transform:rotate(0deg);
+
+}
+
+25%{
+
+transform:rotate(-10deg);
+
+}
+
+50%{
+
+transform:rotate(8deg);
+
+}
+
+100%{
+
+transform:rotate(0deg);
+
+}
+
+}
+
+header h1{
+
+margin-top:20px;
+
+font-size:60px;
+
+font-weight:800;
+
+background:linear-gradient(90deg,#FFD400,#FFF,#FFD400);
+
+background-size:300%;
+
+background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+animation:shine 5s linear infinite;
+
+}
+
+@keyframes shine{
+
+100%{
+
+background-position:300%;
+
+}
+
+}
+
+header p{
+
+margin-top:15px;
+
+font-size:22px;
+
+color:#FFF4B2;
+
+font-weight:500;
+
+}
+
+/*========================
+MAIN CARD
+========================*/
+
+.container{
+
+max-width:1200px;
+
+margin:0 auto 80px;
+
+padding:20px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.12);
+
+backdrop-filter:blur(18px);
+
+border-radius:30px;
+
+padding:45px;
+
+box-shadow:0 20px 45px rgba(0,0,0,.25);
+
+border:2px solid rgba(255,255,255,.15);
+
+position:relative;
+
+overflow:hidden;
+
+animation:fadeUp 1.2s;
+
+}
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+width:250px;
+height:250px;
+
+background:radial-gradient(circle,
+rgba(255,255,255,.25),
+transparent);
+
+top:-120px;
+left:-120px;
+
+animation:light 8s linear infinite;
+
+}
+
+@keyframes light{
+
+50%{
+
+transform:translate(900px,400px);
+
+}
+
+100%{
+
+transform:translate(0,0);
+
+}
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.card h2{
+
+font-size:38px;
+
+color:#FFD400;
+
+margin-bottom:25px;
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+.card p{
+
+font-size:18px;
+
+line-height:2;
+
+text-align:justify;
+
+margin-bottom:25px;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:25px;
+
+margin-top:30px;
+
+}
+
+.item{
+
+background:rgba(255,255,255,.1);
+
+padding:25px;
+
+border-radius:20px;
+
+display:flex;
+
+align-items:flex-start;
+
+gap:18px;
+
+transition:.4s;
+
+cursor:pointer;
+
+opacity:0;
+
+transform:translateY(40px);
+
+animation:show .8s forwards;
+
+}
+
+.item:nth-child(1){animation-delay:.2s;}
+.item:nth-child(2){animation-delay:.4s;}
+.item:nth-child(3){animation-delay:.6s;}
+.item:nth-child(4){animation-delay:.8s;}
+.item:nth-child(5){animation-delay:1s;}
+.item:nth-child(6){animation-delay:1.2s;}
+
+@keyframes show{
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.item:hover{
+
+transform:translateY(-10px);
+
+background:rgba(255,212,0,.18);
+
+}
+
+.icon{
+
+font-size:40px;
+
+transition:1s;
+
+}
+
+.item:hover .icon{
+
+transform:rotate(360deg) scale(1.2);
+
+}
+
+.item h3{
+
+font-size:24px;
+
+color:#FFD400;
+
+margin-bottom:10px;
+
+}
+
+.item p{
+
+font-size:16px;
+
+line-height:1.8;
+
+margin:0;
+
+text-align:left;
+
+}
+
+
+/*========================
+INFO BOX
+========================*/
+
+.info{
+
+margin-top:40px;
+
+background:linear-gradient(135deg,#FFD400,#FFF176);
+
+border-radius:25px;
+
+padding:35px;
+
+color:#003B8E;
+
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+animation:glow 3s ease-in-out infinite;
+
+}
+
+@keyframes glow{
+
+50%{
+
+box-shadow:0 0 35px rgba(255,212,0,.8);
+
+}
+
+}
+
+.info h2{
+
+font-size:34px;
+
+margin-bottom:15px;
+
+}
+
+.info p{
+
+font-size:18px;
+
+line-height:2;
+
+color:#003B8E;
+
+text-align:left;
+
+margin:0;
+
+}
+
+/*========================
+BUTTON
+========================*/
+
+.btn{
+
+display:inline-block;
+
+margin-top:25px;
+
+padding:15px 35px;
+
+background:#004AAD;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:50px;
+
+font-weight:700;
+
+transition:.4s;
+
+}
+
+.btn:hover{
+
+background:#002E75;
+
+transform:translateY(-5px) scale(1.05);
+
+}
+
+/*=======================================
+GAYA BUTANG NAVIGASI (BARU)
+======================================= */
+.nav-container {
+display: flex;
+justify-content: center;
+gap: 20px;
+margin-top: 35px;
+flex-wrap: wrap;
+}
+
+.btn-nav {
+display: inline-block;
+padding: 14px 38px;
+border-radius: 50px;
+font-size: 20px;
+font-weight: 600;
+text-decoration: none;
+transition: all 0.3s ease;
+box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+cursor: pointer;
+}
+
+/* Butang Kembali (Kaca Biru Gelap) */
+.btn-back {
+background: rgba(0, 74, 173, 0.4);
+color: #fff;
+border: 3px solid rgba(255, 255, 255, 0.4);
+backdrop-filter: blur(5px);
+}
+
+.btn-back:hover {
+background: #fff;
+color: #004AAD;
+transform: translateY(-4px);
+box-shadow: 0 12px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* Butang Seterusnya (Kuning Padu) */
+.btn-next {
+background: #FFD400;
+color: #003B8E;
+border: 3px solid #FFD400;
+}
+
+.btn-next:hover {
+background: transparent;
+color: #FFD400;
+border-color: #FFD400;
+transform: translateY(-4px);
+box-shadow: 0 12px 25px rgba(255, 212, 0, 0.35);
+}
+
+.btn-nav:active {
+transform: translateY(-1px);
+}
+
+/*========================
+RESPONSIVE
+========================*/
+
+@media(max-width:768px){
+
+header h1{
+
+font-size:42px;
+
+}
+
+.card{
+
+padding:25px;
+
+}
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+.card p{
+
+font-size:16px;
+
+}
+
+.item h3{
+
+font-size:21px;
+
+}
+
+.btn-nav{
+
+font-size:18px;
+
+padding:12px 30px;
+
+width: 100%;
+
+text-align: center;
+
+}
+
+.nav-container{
+
+gap: 15px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+
+<div class="star s1">⭐</div>
+<div class="star s2">✨</div>
+<div class="star s3">⭐</div>
+<div class="star s4">✨</div>
+
+<header>
+
+<div class="book">📖</div>
+
+<h1>APA ITU CERPEN?</h1>
+
+<p>Bahasa Melayu • Pembelajaran Digital Interaktif</p>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>📚 Apa Itu Cerpen?</h2>
+
+<p>
+
+Cerpen ialah singkatan bagi <b>cerita pendek</b>. Cerpen merupakan karya sastera berbentuk prosa yang mengisahkan satu peristiwa atau pengalaman yang berlaku dalam kehidupan. Cerpen biasanya mempunyai jalan cerita yang ringkas dan tidak terlalu panjang, justeru dapat dibaca dalam masa yang singkat.
+
+</p>
+
+<p>
+
+Setiap cerpen mengandungi beberapa unsur penting yang menjadikan cerita itu menarik dan mudah difahami.
+
+</p>
+
+<div class="grid">
+
+<div class="item">
+
+<div class="icon">👤</div>
+
+<div>
+
+<h3>Watak</h3>
+
+<p>Individu yang terlibat dalam cerita.</p>
+
+</div>
+
+</div>
+
+<div class="item">
+
+<div class="icon">🌍</div>
+
+<div>
+
+<h3>Latar</h3>
+
+<p>Tempat, masa dan suasana berlakunya sesuatu peristiwa.</p>
+
+</div>
+
+</div>
+
+<div class="item">
+
+<div class="icon">📖</div>
+
+<div>
+
+<h3>Plot</h3>
+
+<p>Urutan peristiwa daripada permulaan sehingga pengakhiran cerita.</p>
+
+</div>
+
+</div>
+
+<div class="item">
+
+<div class="icon">💡</div>
+
+<div>
+
+<h3>Tema</h3>
+
+<p>Idea utama yang ingin disampaikan oleh penulis kepada pembaca.</p>
+
+</div>
+
+</div>
+
+<div class="item">
+
+<div class="icon">❤️</div>
+
+<div>
+
+<h3>Nilai Murni</h3>
+
+<p>Sikap positif yang ditunjukkan oleh watak dalam cerita.</p>
+
+</div>
+
+</div>
+
+<div class="item">
+
+<div class="icon">📚</div>
+
+<div>
+
+<h3>Pengajaran</h3>
+
+<p>Mesej atau telazan yang boleh dijadikan panduan dalam kehidupan.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<p style="margin-top:35px;">
+
+Cerpen bukan sahaja bertujuan untuk menghiburkan pembaca, malah membantu kita memahami pengalaman, perasaan dan tindakan watak. Melalui pembacaan cerpen, kita juga dapat mempelajari nilai-nilai murni seperti <b>kejujuran, kerjasama, bertanggungjawab, kasih sayang</b> dan <b>tolong-menolong</b> yang boleh diamalkan dalam kehidupan seharian.
+
+</p>
+
+<div class="info">
+
+<h2>💡 Mudahnya...</h2>
+
+<p>
+
+Bayangkan cerpen seperti sebuah <b>filem pendek</b> atau <b>kisah ringkas</b>. Walaupun ceritanya tidak panjang, setiap peristiwa mempunyai makna dan memberikan pengajaran yang boleh dijadikan panduan dalam kehidupan seharian.
+
+</p>
+
+<a href="#" class="btn">📖 Mari Membaca Cerpen</a>
+
+</div>
+
+<!-- BAHAGIAN BUTANG NAVIGASI BARU -->
+<div class="nav-container">
+<!-- Tukar 'page_lepas.html' kepada pautan halaman Set Induksi tadi -->
+<a href="INDUKSI.html" class="btn-nav btn-back">⬅️ Kembali</a>
+
+<!-- Tukar 'page_depan.html' kepada nama fail/link halaman membaca cerpen kau -->
+<a href="NOTA LENGKAP.html" class="btn-nav btn-next">Seterusnya ➡️</a>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/*==========================
+PARALLAX EFFECT
+==========================*/
+
+document.addEventListener("mousemove",function(e){
+
+const bubbles=document.querySelectorAll(".bubble");
+
+bubbles.forEach((bubble,index)=>{
+
+let speed=(index+1)*0.01;
+
+bubble.style.transform=
+"translate("+
+(e.clientX*speed)+"px,"+
+(e.clientY*speed)+"px)";
+
+});
+
+});
+
+
+/*==========================
+SPARKLE EFFECT
+==========================*/
+
+setInterval(()=>{
+
+const star=document.createElement("div");
+
+star.innerHTML="✨";
+
+star.style.position="fixed";
+
+star.style.left=Math.random()*100+"vw";
+
+star.style.top="-30px";
+
+star.style.fontSize=(15+Math.random()*20)+"px";
+
+star.style.pointerEvents="none";
+
+star.style.zIndex="999";
+
+document.body.appendChild(star);
+
+let y=-30;
+
+const fall=setInterval(()=>{
+
+y+=2;
+
+star.style.top=y+"px";
+
+star.style.opacity=1-(y/window.innerHeight);
+
+if(y>window.innerHeight){
+
+clearInterval(fall);
+
+star.remove();
+
+}
+
+},20);
+
+},1000);
+
+
+/*==========================
+CARD POP ANIMATION
+==========================*/
+
+const cards=document.querySelectorAll(".item");
+
+cards.forEach(card=>{
+
+card.addEventListener("mouseenter",()=>{
+
+card.style.boxShadow="0 0 30px rgba(255,212,0,.6)";
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.boxShadow="none";
+
+});
+
+});
+
+
+/*==========================
+BUTTON RIPPLE
+==========================*/
+
+const btn=document.querySelector(".btn");
+
+btn.addEventListener("click",function(e){
+
+e.preventDefault();
+
+const ripple=document.createElement("span");
+
+ripple.style.position="absolute";
+
+ripple.style.width="20px";
+
+ripple.style.height="20px";
+
+ripple.style.borderRadius="50%";
+
+ripple.style.background="rgba(255,255,255,.5)";
+
+ripple.style.left=e.offsetX+"px";
+
+ripple.style.top=e.offsetY+"px";
+
+ripple.style.transform="scale(0)";
+
+ripple.style.animation="ripple .8s linear";
+
+this.appendChild(ripple);
+
+setTimeout(()=>{
+
+ripple.remove();
+
+},800);
+
+});
+
+</script>
+
+<style>
+
+.btn{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+@keyframes ripple{
+
+to{
+
+transform:scale(20);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</body>
+
+</html>
